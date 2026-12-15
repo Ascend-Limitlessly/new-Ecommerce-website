@@ -1,0 +1,81 @@
+/* Shared Walk Man header (all pages) */
+#hdr{--gut:clamp(14px,2.2vw,40px);display:contents}
+.top,.nav{font-family:Inter,system-ui,sans-serif}
+.top .wrap,.nav .wrap{--gut:clamp(14px,2.2vw,40px);max-width:1880px;margin:0 auto;padding:0 var(--gut)}
+.top a,.nav a{color:inherit;text-decoration:none}
+.top .wrap{display:flex;align-items:center;gap:28px;height:92px}
+.top .logo{display:block;flex:none;line-height:0}
+.wmlogo{display:block;height:44px;width:auto}
+.search{position:relative;flex:1;max-width:560px;display:flex;align-items:center;gap:10px;border:1.5px solid #cfcfcf;border-radius:99px;padding:0 18px;height:48px;background:#fff}
+.search:focus-within{border-color:var(--red)}
+.search>.bi{font-size:18px;color:#555;flex:none;line-height:1}
+.search input{border:0;outline:0;flex:1;font-size:16px;background:transparent}
+.acts{display:flex;gap:6px;margin-left:auto}
+.act{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:72px;padding:6px 8px;border-radius:10px;font-size:14px;position:relative;background:none;border:0;cursor:pointer}
+.act:hover{color:var(--red);background:#fff4f4}
+.act .bi{font-size:24px;line-height:1;display:block}
+.act{color:#151515;transition:color .15s,background .15s,transform .1s}.act:active{transform:scale(.92)}
+.only-m{display:none!important}
+.act .cnt{position:absolute;top:0;left:50%;margin-left:6px;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--red);color:#fff;font:700 11px/18px Inter;text-align:center}
+.act .cnt.pop{animation:pop .45s}@keyframes pop{40%{transform:scale(1.45)}}
+.nav{background:var(--red);position:sticky;top:0;z-index:40;box-shadow:0 4px 14px #0000001f}
+.nav .wrap{display:flex;gap:4px;align-items:center;height:44px}
+.nav .it{position:relative;flex:none}
+.nav .it>a{display:flex;align-items:center;gap:8px;color:#fff;font:500 15px Poppins,sans-serif;padding:5px 16px;border-radius:99px;white-space:nowrap}
+.nav .it>a svg{width:12px;height:12px}
+.nav .it>a:hover{background:#ffffff26}
+.nav .it>a.on{background:#fff;color:var(--red);font-weight:700}
+.dd{position:absolute;top:100%;margin-top:6px;left:0;min-width:200px;background:#fff;border-radius:12px;box-shadow:0 14px 34px #0000002a;padding:8px;display:none}
+.it:hover .dd,.it:focus-within .dd{display:block}
+.dd a{display:block;padding:8px 12px;border-radius:8px;font-size:14px}.dd a:hover{background:#fff1f1;color:var(--red)}
+
+.act.cur{color:var(--red)}
+.sugg{position:absolute;top:calc(100% + 6px);left:0;right:0;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px #00000024;padding:6px;display:none;z-index:60}
+.sugg.open{display:block}
+.sugg a{display:flex;gap:12px;align-items:center;padding:8px;border-radius:10px}
+.sugg a:hover,.sugg a:focus{background:#fff1f1}
+.sugg img{width:64px;height:48px;object-fit:cover;border-radius:6px;background:var(--soft);flex:none}
+.sugg b{display:block;font:600 14px Poppins,sans-serif}.sugg small{color:var(--mute);font-size:13px}
+.sugg p{margin:0;padding:12px;color:var(--mute);font-size:14px}
+
+.top{background:#fff}
+.nav .it>a.on{background:#fff;color:var(--red)}
+@media(max-width:1100px){.act span{display:none}.act{min-width:48px}}
+@media(max-width:860px){
+ .top{position:sticky;top:0;z-index:45;border-bottom:1px solid var(--line);box-shadow:0 2px 10px #0000000d}
+ .top .wrap{flex-wrap:wrap;height:auto;gap:8px 4px;padding-top:8px;padding-bottom:10px}
+ .top .logo{flex:1 1 0;min-width:0;display:flex;align-items:center;height:44px}
+ .wmlogo{width:100%;max-width:178px;height:auto}
+ .search{display:none;order:3;max-width:none;flex:0 0 100%;height:44px;border-radius:12px;border-width:1.5px;padding:0 14px;background:#f7f7f8}
+ .top.sopen .search{display:flex;animation:sdrop .2s ease}
+ .top:not(.sopen) .wrap{padding-bottom:8px}
+ .search:focus-within{background:#fff;box-shadow:0 0 0 3px #d0021b1a}
+ .search input{font-size:16px}.search input::placeholder{color:#7d7d82}
+ .acts{gap:0;margin-left:0;flex:none}
+ .act{min-width:44px;width:44px;height:44px;padding:0;justify-content:center;border-radius:12px}
+ .act span{display:none}.act .bi{font-size:22px}.act.hide-s{display:none}.only-m{display:flex!important}
+ .act .cnt{top:3px;left:auto;right:2px;margin:0;min-width:17px;height:17px;font-size:10.5px;line-height:17px;padding:0 4px;box-shadow:0 0 0 2px #fff}
+ .act:hover{background:#f4f4f5}
+ .nav{display:none}
+ .sugg{left:0;right:0;max-height:60vh;overflow:auto}
+}
+@media(max-width:380px){.act{min-width:40px;width:40px}.act .bi{font-size:21px}}
+/* mobile menu drawer */
+.mscrim{position:fixed;inset:0;background:#0006;z-index:80;opacity:0;pointer-events:none;transition:opacity .25s}
+.mscrim.open{opacity:1;pointer-events:auto}
+.mmenu{position:fixed;top:0;right:0;bottom:0;width:min(320px,86vw);background:#fff;z-index:81;transform:translateX(105%);transition:transform .28s ease;display:flex;flex-direction:column;padding:10px 14px calc(16px + env(safe-area-inset-bottom));overflow:auto;font-family:Inter,system-ui,sans-serif}
+.mmenu.open{transform:none;box-shadow:-20px 0 40px #00000026}
+.mmh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 0 10px;border-bottom:1px solid var(--line)}
+.mmh .wmlogo{height:30px;width:auto;max-width:none}
+.mmh .act{display:flex!important;width:44px;min-width:44px;height:44px;padding:0;justify-content:center}
+.mml{display:grid;padding:8px 0}
+.mml a{display:flex;align-items:center;gap:14px;padding:12px 10px;border-radius:10px;font:600 16px Poppins,sans-serif;color:#151515;text-decoration:none}
+.mml a .bi{font-size:20px;color:var(--red);width:22px;text-align:center}
+.mml a:hover,.mml a:active,.mml a.on{background:#fff1f2;color:var(--red)}
+.mml.sec{border-top:1px solid var(--line)}.mml.sec a{font:500 15px Inter,sans-serif}
+.sugg a.br .bri{width:64px;height:48px;border-radius:6px;background:#fff1f2;color:var(--red);display:grid;place-items:center;font-size:20px;flex:none}
+@media(min-width:861px){.mmenu,.mscrim{display:none}}
+@media (prefers-reduced-motion:reduce){.mmenu,.mscrim,.act{transition:none}}
+.dd::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+
+@keyframes sdrop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}

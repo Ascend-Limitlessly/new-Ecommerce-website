@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Wishlist | Walk Man</title>
+<meta name="description" content="Products you saved at Walk Man.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="listing.css">
+<link rel="stylesheet" href="header.css">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body data-page="wishlist">
+<header id="hdr"></header>
+<script src="catalog.js"></script>
+<script src="common.js"></script>
+<main class="wrap">
+ <nav class="crumb" aria-label="Breadcrumb"><a href="index.html" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3Z"/></svg></a><a href="index.html">Home</a><i>›</i><b>Wishlist</b></nav>
+ <h1 class="pagehd">My Wishlist <span id="wcount"></span></h1>
+ <div id="wRoot"></div>
+</main>
+<footer><div class="wrap"><a href="index.html"><img src="walkman-logo.png" alt="Walk Man"></a><span>© 2026 Walk Man. All Rights Reserved. <span class="credit">Designed by <a href="https://ascendlimitlessly.in" target="_blank" rel="noopener">Ascend Limitlessly</a></span></span><span><a href="men.html">Men</a> · <a href="women.html">Women</a> · <a href="kids.html">Kids</a> · <a href="wishlist.html">Wishlist</a> · <a href="cart.html">Cart</a></span></div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+const $=s=>document.querySelector(s),{esc,inr,ic}=WM;
+const render=()=>{const w=WM.wish();$('#wcount').textContent=w.length?`(${w.length} item${w.length===1?'':'s'})`:'';
+ if(!w.length){$('#wRoot').innerHTML=`<div class="blank">${ic.heart}<h2>Your wishlist is empty</h2><p>Tap the heart on any product to save it for later.</p><a class="btn" href="women.html">Explore Products</a></div>`;return;}
+ $('#wRoot').innerHTML=`<div class="wgrid">${w.map((x,i)=>`<article class="pd"><div class="im"><a href="${x.url||'#'}"><img src="${x.img}" alt="${esc(x.n)}"></a><button class="rm" data-r="${i}" type="button" aria-label="Remove ${esc(x.n)}">${ic.trash}</button></div>
+ <div class="body"><b>${esc(x.n)}</b><span class="ty">${esc(x.ty||'')}</span><div class="pr" style="margin:6px 0 10px"><strong>${inr(x.pr)}</strong>${x.mrp>x.pr?`<s>${inr(x.mrp)}</s><span>${Math.round((1-x.pr/x.mrp)*100)}% OFF</span>`:''}</div>
+ <button class="add" data-c="${i}" type="button">${ic.cart}Move to Cart</button></div></article>`).join('')}</div>`;};
+$('#wRoot').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const w=WM.wish();
+ if(b.dataset.r){const x=w.splice(+b.dataset.r,1)[0];WM.setWish(w);render();WM.toast(x.n+' removed');}
+ if(b.dataset.c){const x=w.splice(+b.dataset.c,1)[0];WM.setWish(w);WM.addToCart({id:x.id,n:x.n,ty:x.ty,pr:x.pr,mrp:x.mrp,img:x.img,url:x.url});render();WM.toast(x.n+' moved to cart');}});
+render();
+}
+</script>
+</body>
+</html>

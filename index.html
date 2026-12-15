@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Walk Man</title>
+<meta name="claude:search" content="An e-commerce homepage for Walk Man, a footwear shop selling shoes, slippers and leather belts for men, women and kids. Visitors browse a hero slider, shop-by-category cards, a just-dropped product grid with add-to-cart buttons, a recommended collections grid, new arrivals and a dark footer. Clean white retail layout with the brand's red accents, like a modern shoe-store template.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--red:#D0021B;--deep:#A50016;--bg:light-dark(#FFFFFF,#141011);--soft:light-dark(#F6F6F6,#1E1819);--card:light-dark(#FFFFFF,#1B1516);--ink:light-dark(#151515,#F4EEEE);--mute:light-dark(#666,#B5AAAA);--line:light-dark(#ECECEC,#2E2526);--r:18px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Poppins,Inter,sans-serif;font-weight:700;line-height:1.1;margin:0}
+h2{font-size:clamp(28px,3.4vw,38px)}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+.wrap{max-width:1400px;margin:0 auto;padding:0 clamp(16px,3vw,28px)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 24px;border-radius:999px;font:600 15px Poppins,sans-serif;border:0;cursor:pointer;background:var(--red);color:#fff;transition:transform .2s,background .2s}
+.btn:hover{background:var(--deep);transform:translateY(-2px)}
+.btn.w{background:#fff;color:#151515}.btn.w:hover{background:#FFF0F0;color:var(--red)}
+.btn.o{background:transparent;color:var(--red);box-shadow:inset 0 0 0 1.5px var(--red);min-height:40px;padding:0 18px;font-size:14px}.btn.o:hover{background:var(--red);color:#fff}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.hd{text-align:center;margin:0 auto 34px;max-width:620px}
+.hd h2::after,.hd2 h2::after{content:"";display:block;width:56px;height:4px;border-radius:4px;background:var(--red);margin:14px auto 0}
+.hd2 h2::after{margin-left:0}
+.hd p,.hd2 p{color:var(--mute);margin:12px 0 0}
+.sec{margin-top:88px}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.pk{opacity:1;transform:none}.chk{stroke-dashoffset:0}}
+.credit{display:inline-block;margin-left:10px;padding-left:10px;border-left:1px solid #ffffff40}.credit a{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px}.credit a:hover{color:#ffd1d6}
+@media(max-width:640px){.credit{display:block;margin:6px 0 0;padding:0;border:0}}
+</style>
+</head>
+<body>
+
+<style>
+</style>
+<header class="nav">
+ <div class="wrap">
+  <a href="#" class="logo" aria-label="Walk Man home"><img class="wmlogo" src="walkman-logo.png" alt="Walk Man" width="214" height="38"></a>
+  <nav class="links" aria-label="Main"><a href="men.html">Men</a><a href="women.html">Women</a><a href="kids.html">Kids</a><a href="#belts">Belts</a><a href="#new">Accessories</a><a href="#brands">Brands</a><a href="#cta">Offers</a></nav>
+  <label class="hs"><i class="bi bi-search" aria-hidden="true"></i><input id="hq" type="search" placeholder="Search shoes, slippers..." enterkeyhint="search" aria-label="Search shoes, brands and styles" autocomplete="off"><div class="sg" id="sg" role="listbox"></div></label>
+  <div class="icons">
+   <button class="ic only-m" type="button" id="sbtn" aria-label="Search"><i class="bi bi-search"></i></button>
+   <a class="ic hide-s" href="login.html" aria-label="Account"><i class="bi bi-person"></i></a>
+   <a class="ic" href="wishlist.html" aria-label="Wishlist"><i class="bi bi-heart"></i><span class="badge" id="wb">0</span></a>
+   <a class="ic" href="cart.html" aria-label="Cart"><i class="bi bi-cart3"></i><span class="badge" id="cb">0</span></a>
+   <button class="ic burger" type="button" id="burger" aria-label="Open menu" aria-expanded="false"><i class="bi bi-list"></i></button>
+  </div>
+ </div>
+</header>
+<div class="menu" id="menu" aria-hidden="true">
+ <div class="top"><img class="wmlogo mlogo" src="walkman-logo.png" alt="Walk Man" width="214" height="38"><button class="ic" id="close" aria-label="Close menu"><i class="bi bi-x-lg"></i></button></div>
+ <a href="#">Home</a><a href="men.html">Men</a><a href="women.html">Women</a><a href="kids.html">Kids</a><a href="#belts">Belts</a><a href="#new">Accessories</a><a href="#brands">Brands</a><a href="#cta">Offers</a><a href="wishlist.html">Wishlist</a><a href="login.html">Login / Sign Up</a>
+</div>
+
+
+<style>
+.nav{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:18px;height:78px}
+.nav .logo{display:block;line-height:0;flex:none}
+.wmlogo{display:block;height:38px;width:auto}
+.only-m{display:none!important}
+@keyframes sdrop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.links{display:flex;gap:2px;margin:0 0 0 6px;font:500 15px Poppins,sans-serif}
+.links a{padding:8px 12px;border-radius:99px;white-space:nowrap}.links a:hover{color:var(--red)}
+.links a.on{background:var(--red);color:#fff}
+.icons{display:flex;gap:2px}
+.ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:transparent;border:0;color:var(--ink);cursor:pointer;position:relative}
+.ic:hover{background:var(--soft);color:var(--red)}.ic svg{width:21px;height:21px}.ic .bi{font-size:21px;line-height:1}.ic{transition:color .15s,background .15s,transform .1s}.ic:active{transform:scale(.92)}
+.badge{position:absolute;top:4px;right:3px;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--red);color:#fff;font:700 11px/18px Inter;box-shadow:0 0 0 2px var(--card)}
+.badge.pop{animation:pop .45s}@keyframes pop{40%{transform:scale(1.45)}}
+.burger{display:none}
+.hs{position:relative;flex:1;min-width:240px;max-width:420px;margin-left:auto;display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border:1.5px solid #d6d6d6;border-radius:99px;background:var(--card);transition:border-color .2s,box-shadow .2s}
+.hs:focus-within{border-color:var(--red);box-shadow:0 0 0 3px #d0021b1a}
+.hs>.bi{font-size:17px;flex:none;color:var(--mute);line-height:1}
+.hs input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:15px Inter,sans-serif;color:var(--ink)}
+.hs input::placeholder{color:#8a8a8a}
+.sg{position:absolute;top:calc(100% + 8px);left:0;right:0;min-width:300px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px #00000026;padding:6px;display:none;z-index:70}
+.sg.open{display:block}
+.sg a{display:flex;gap:12px;align-items:center;padding:8px;border-radius:10px}
+.sg a:hover,.sg a:focus{background:var(--tile)}
+.sg img{width:60px;height:46px;object-fit:cover;border-radius:6px;background:#f4f4f4;flex:none}
+.sg b{display:block;font:600 14px Poppins,sans-serif}.sg small{color:var(--mute);font-size:13px}
+.sg p{margin:0;padding:12px;color:var(--mute);font-size:14px}
+.sg .bri{width:60px;height:46px;border-radius:6px;background:var(--tile);color:var(--red);display:grid;place-items:center;font-size:20px;flex:none}
+@media(max-width:1300px){.links{display:none}.burger{display:grid}.hs{max-width:560px;margin:0 auto}}
+@media(max-width:700px){
+ .nav{top:0}
+ .nav .wrap{flex-wrap:wrap;height:auto;padding-top:8px;padding-bottom:10px;gap:8px 4px}
+ .nav .logo{flex:1 1 0;min-width:0;display:flex;align-items:center;height:44px}
+ .nav .wmlogo{width:100%;max-width:178px;height:auto}
+ .hs{display:none;order:3;flex:0 0 100%;min-width:0;max-width:none;margin:0;border-radius:12px;background:var(--soft)}
+ .hs:focus-within{background:var(--card)}
+ .nav.sopen .hs{display:flex;animation:sdrop .2s ease}
+ .nav:not(.sopen) .wrap{padding-bottom:8px}
+ .hs input{font-size:16px}
+ .icons{margin-left:0;gap:0;flex:none}.hide-s{display:none!important}.only-m{display:grid!important}
+ .ic{width:44px;height:44px;border-radius:12px}.ic .bi{font-size:22px}
+ .badge{top:3px;right:2px;min-width:17px;height:17px;font-size:10.5px;line-height:17px;padding:0 4px}
+ .sg{min-width:0;max-height:60vh;overflow:auto}
+}
+@media(max-width:380px){.ic{width:40px;height:40px}.ic .bi{font-size:21px}.hs input{font-size:15px}}
+.menu{position:fixed;inset:0;z-index:60;background:var(--card);padding:20px 24px;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .3s}
+.menu.open{transform:none}
+.menu a{font:700 28px Poppins,sans-serif;padding:12px 0;border-bottom:1px solid var(--line)}.menu a:hover{color:var(--red)}
+.menu .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.mlogo{height:30px}
+</style>
+<style>
+.hero{position:relative}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;height:min(50vw,calc(100vh - 78px));min-height:520px;position:relative;overflow:hidden;color:#fff;background:#151010;display:flex;align-items:center}
+.ph{position:absolute;inset:0}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000000c8 0,#00000070 38%,transparent 62%)}
+.txt{position:relative;z-index:1;padding:0 28px 60px max(28px,calc((100vw - 1400px)/2 + 28px));max-width:calc(640px + max(28px,(100vw - 1400px)/2))}
+.slide h1{font-size:clamp(36px,4.8vw,64px);font-weight:800}
+.slide h1 span{color:#FF3347}
+.slide p{font-size:18px;opacity:.92;margin:18px 0 28px;max-width:440px}
+.port .ph .bgb{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(28px) brightness(.55)}
+.port .ph .fg{position:absolute;right:max(28px,calc((100vw - 1400px)/2 + 28px));top:0;width:auto;height:100%;object-fit:contain;filter:drop-shadow(0 0 40px #0008)}
+.port .ph::after{background:linear-gradient(90deg,#000000b0 0,#00000040 45%,transparent 60%)}
+.wide{background:#BC0C10}
+.wide .ph::after{background:linear-gradient(90deg,#00000055 0,#00000020 35%,transparent 55%)}
+.wide .ph .fg{position:absolute;right:0;top:0;height:100%;width:auto;max-width:none;object-fit:contain;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18%);mask-image:linear-gradient(90deg,transparent 0,#000 18%)}
+.wide h1 span{color:#fff;text-shadow:0 3px 0 #0003}
+.hctl{position:absolute;right:max(16px,calc((100vw - 1400px)/2 + 28px));bottom:26px;display:flex;gap:10px;z-index:2}
+.hctl button{width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#151515;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 16px #0003}
+.hctl button:hover{color:var(--red)}.hctl svg{width:18px;height:18px}
+.dots{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);display:flex;gap:8px;z-index:2}
+.dots button{width:9px;height:9px;border-radius:99px;border:0;background:#ffffff80;padding:0;cursor:pointer;transition:width .3s}
+.dots button.on{width:28px;background:#fff}
+@media(max-width:800px){
+ .slide{height:auto;min-height:0;flex-direction:column;align-items:stretch;justify-content:flex-start}
+ .ph{position:relative;inset:auto;flex:none;aspect-ratio:4/3;overflow:hidden}
+ .ph img{object-position:58% 70%}
+ .ph::after{background:linear-gradient(0deg,#151010 0,#15101000 30%)}
+ .txt{padding:6px 20px 92px;max-width:none}
+ .slide h1{font-size:clamp(38px,11vw,50px);line-height:1.08}
+ .slide p{font-size:18px;line-height:1.5;margin:14px 0 22px}
+ .slide .btn{font-size:17px;min-height:52px;padding:0 26px}
+ .wide .ph{aspect-ratio:auto}
+ .wide .ph .fg{position:static;display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(0deg,transparent 0,#000 22%);mask-image:linear-gradient(0deg,transparent 0,#000 22%)}
+ .wide .ph::after{background:none}
+ .wide .txt{padding-top:0}
+ .wide .txt .btn{margin:0 8px 8px 0!important}
+ .dots{bottom:46px}
+ .hctl{bottom:22px;left:auto;right:16px}.hctl button{width:40px;height:40px}
+}
+.perks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.pk{position:relative;overflow:hidden;display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:18px;background:var(--card);border:1px solid var(--line);opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s,box-shadow .3s,border-color .3s}
+.perks.in .pk{opacity:1;transform:none}
+.perks.in .pk:nth-child(2){transition-delay:.12s}.perks.in .pk:nth-child(3){transition-delay:.24s}
+.pk:hover{transform:translateY(-4px);border-color:#f3b8bf;box-shadow:0 16px 32px #d0021b1f}
+.pk::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,#ffffff99,transparent);transform:skewX(-18deg);pointer-events:none}
+.pk:hover::after{animation:shine .9s ease}
+@keyframes shine{to{left:130%}}
+.pk .ico{position:relative;flex:none;width:58px;height:58px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,#ff3347,#a50016);color:#fff;box-shadow:0 8px 18px #d0021b40}
+.pk .ico svg{width:32px;height:32px;overflow:visible}
+.pk:first-child .ico{overflow:hidden}
+.pk b{display:block;font:700 17px Poppins,sans-serif;line-height:1.2}
+.pk small{display:block;color:var(--mute);font-size:14px;margin-top:3px}
+.pk .bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--red);transition:width .5s}
+.pk:hover .bar{width:100%}
+/* truck */
+.truck{animation:bob .6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-1.2px)}}
+.wheel{transform-box:fill-box;transform-origin:center;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.speed line{stroke-dasharray:6 30;animation:dash .9s linear infinite}
+.speed line:nth-child(2){animation-delay:.3s}.speed line:nth-child(3){animation-delay:.6s}
+@keyframes dash{from{stroke-dashoffset:36}to{stroke-dashoffset:0}}
+/* returns */
+.rot{transform-origin:12px 12px;animation:spin 4s linear infinite}
+.pk:hover .rot{animation-duration:1.1s}
+/* shield */
+.chk{stroke-dasharray:14;stroke-dashoffset:14}
+.perks.in .chk{animation:draw .7s .5s ease forwards}
+.pk:hover .chk{animation:redraw .7s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes redraw{0%{stroke-dashoffset:14}100%{stroke-dashoffset:0}}
+.pk .ico .ring{position:absolute;inset:0;border-radius:16px;border:2px solid #d0021b;opacity:0}
+.pk:nth-child(3) .ring{animation:ring 2.4s ease-out infinite}
+@keyframes ring{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.45);opacity:0}}
+@media(max-width:960px){.perks{grid-template-columns:1fr;gap:10px}.pk{padding:14px 16px}}
+</style>
+<section class="hero" aria-label="Featured">
+ <div class="track" id="track">
+  <div class="slide"><div class="ph"><img src="img/hero.jpg" alt="Walk Man white, grey and red sneakers walking on pavement" style="object-position:60% 62%"></div><div class="txt"><h1>Discover Footwear<br>for <span>Every Walk</span></h1><p>Shoes • Slippers • Leather Belts for Men, Women &amp; Kids</p><a class="btn" href="#drops">Shop Now →</a></div></div>
+  <div class="slide wide"><div class="ph"><img class="fg" src="img/duo.jpg" alt="Man in white slides and woman in coral block-heel sandals sitting in a red studio"></div><div class="txt"><h1>Made For Him.<br><span>Made For Her.</span></h1><p>Easy slides, block heels and everyday comfort for every step you take together.</p><a class="btn w" href="men.html">Shop Men →</a> <a class="btn" href="women.html" style="margin-left:8px;box-shadow:inset 0 0 0 2px #fff">Shop Women →</a></div></div>
+  <div class="slide"><div class="ph"><img src="img/store-women.jpg" alt="Inside the Walk Man store: neatly arranged women's sandals and heels above stacked shoe boxes" style="object-position:50% 40%"></div><div class="txt"><h1>Walk Into<br><span>Our Store</span></h1><p>Hundreds of styles on the shelf. Try them on, find your size and walk out happy.</p><a class="btn" href="#foot">Contact Us →</a></div></div>
+ </div>
+ <div class="dots" id="dots"></div>
+ <div class="hctl"><button id="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg></button><button id="next" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button></div>
+</section>
+<div class="wrap">
+ <div class="perks" id="perks">
+  <div class="pk"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><g class="speed" stroke-width="1.6"><line x1="-6" y1="8" x2="0" y2="8"/><line x1="-8" y1="11.5" x2="0" y2="11.5"/><line x1="-5" y1="15" x2="0" y2="15"/></g><g class="truck"><path d="M2 6h12v10H2zM14 9h4l3 3.5V16h-7"/><circle class="wheel" cx="6" cy="17.5" r="1.8"/><circle class="wheel" cx="17" cy="17.5" r="1.8"/></g></svg></span><div><b>Free Shipping</b><small>On orders above ₹999</small></div><i class="bar"></i></div>
+  <div class="pk"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="rot"><path d="M20 11a8 8 0 0 0-14.5-4.5M4 13a8 8 0 0 0 14.5 4.5"/><path d="M5 3v4h4M19 21v-4h-4"/></g></svg></span><div><b>Easy Returns</b><small>7-day return policy</small></div><i class="bar"></i></div>
+  <div class="pk"><span class="ico"><i class="ring"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6Z"/><path class="chk" d="m8.5 12 2.5 2.5 4.5-5"/></svg></span><div><b>Secure Payment</b><small>100% safe &amp; secure</small></div><i class="bar"></i></div>
+ </div>
+</div>
+
+<style>
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px}
+.cc{border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.cc:hover{transform:translateY(-6px);box-shadow:0 16px 30px #0000001a}
+.cc img{width:100%;aspect-ratio:1.05;object-fit:cover}
+.cc .lb{display:flex;align-items:center;gap:12px;padding:16px 18px 20px;font:600 16px/1.25 Poppins,sans-serif;color:#151515}
+.cc .lb svg{width:30px;height:30px;color:var(--red);flex:none}
+.cc .lb small{display:block;font:500 14px Poppins}
+.cc:hover .lb small{color:var(--red)}
+@media(max-width:860px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="wrap cats" id="cats">
+ <a class="cc rv" href="men.html" style="background:#DAE7FC"><img src="img/cat-men.jpg" alt="Men's sneaker"><div class="lb"><div>Men<small>Collection →</small></div></div></a>
+ <a class="cc rv" href="women.html" style="background:#FDE1E7"><img src="img/cat-women.jpg" alt="Women's block-heel sandal"><div class="lb"><div>Women<small>Collection →</small></div></div></a>
+ <a class="cc rv" href="kids.html" style="background:#FDF1E2"><img src="img/cat-kids.jpg" alt="Kids navy and lime Walk Man sneakers"><div class="lb"><div>Kids<small>Collection →</small></div></div></a>
+ <a class="cc rv" href="#belts" style="background:#FCECDF"><img src="img/cat-belts.jpg" alt="Brown leather belt"><div class="lb"><div>Belts &amp;<small>Accessories →</small></div></div></a>
+</section>
+
+<style>
+.brands{margin-top:72px}
+.mq{position:relative;overflow:hidden;padding:6px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq-t{display:flex;gap:16px;width:max-content;animation:mq 36s linear infinite}
+.mq:hover .mq-t,.mq:focus-within .mq-t{animation-play-state:paused}
+@keyframes mq{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.br{flex:none;width:190px;height:96px;display:grid;place-items:center;padding:14px 18px;border:1px solid var(--line);border-radius:16px;background:#fff;transition:transform .2s,border-color .2s,box-shadow .2s}
+.br img{max-width:100%;max-height:56px;object-fit:contain;filter:grayscale(1);opacity:.75;transition:filter .2s,opacity .2s}
+.br b{font:700 19px/1.1 Poppins,sans-serif;color:#1a1a1a;text-align:center}
+.br:hover{transform:translateY(-4px);border-color:var(--red);box-shadow:0 12px 24px #d0021b1a}
+.br:hover img{filter:none;opacity:1}.br:hover b{color:var(--red)}
+.bnote{font-size:13px;color:var(--mute);text-align:center;margin-top:16px}
+@media(max-width:640px){.brands{margin-top:56px}.br{width:140px;height:76px;padding:10px 12px;border-radius:12px}.br b{font-size:15px}.br img{max-height:44px}.mq-t{gap:10px;animation-duration:28s}}
+@media(prefers-reduced-motion:reduce){.mq{-webkit-mask-image:none;mask-image:none}.mq-t{width:auto;flex-wrap:wrap;justify-content:center}.mq-t .dup{display:none}}
+</style>
+<section class="wrap brands" id="brands">
+ <div class="hd rv"><h2>Shoe Brands Available Here</h2><p>Trusted names under one roof. Walk in and try your favourite brand today.</p></div>
+ <div class="mq" aria-label="Brands we stock"><div class="mq-t" id="bgrid"></div></div>
+ <p class="bnote">Brand names and logos are the trademarks of their respective owners.</p>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.pd{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.pd:hover{transform:translateY(-5px);box-shadow:0 16px 30px #0000001a}
+.im{position:relative;background:#F4F4F4;overflow:hidden}
+.im img{width:100%;aspect-ratio:1.35;object-fit:cover;transition:transform .4s}
+.pd:hover .im img{transform:scale(1.06)}
+.heart{position:absolute;z-index:2;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#151515;display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 10px #0001}
+.heart svg{width:19px;height:19px}.heart:hover,.heart.on{color:var(--red)}.heart.on svg{fill:var(--red)}
+.tag{position:absolute;z-index:2;top:12px;left:12px;background:var(--red);color:#fff;font:600 12px Poppins;padding:4px 10px;border-radius:99px}
+.bd{padding:14px 16px 18px;display:flex;flex-direction:column;gap:2px;flex:1}
+.bd b{font:600 15px Poppins,sans-serif}
+.bd .c{color:var(--mute);font-size:13px}
+.bd .pr{font:700 20px Poppins,sans-serif;margin:6px 0 12px}
+.bd .pr s{font:500 13px Inter;color:var(--mute);margin-left:6px}
+.add{margin-top:auto;justify-content:center}
+.add svg{width:17px;height:17px}
+.more{display:flex;justify-content:center;margin-top:34px}
+.note{font-size:13px;color:var(--mute);text-align:center;margin-top:12px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+@media(max-width:420px){.bd{padding:12px}.bd .pr{font-size:17px}.add{padding:0 10px;font-size:13px}}
+</style>
+<section class="wrap sec" id="drops">
+ <div class="hd rv"><h2>Just Dropped Collections</h2><p>Latest footwear and accessories crafted for comfort, style and everyday wear.</p></div>
+ <p class="swipe">Swipe to see more →</p><div class="grid" id="g1"></div>
+ <div class="more"><a class="btn o" href="#drops">See More Collection →</a></div>
+ <p class="note">Sample products and prices. Replace with your real catalogue.</p>
+</section>
+
+<section class="wrap sec" id="women">
+ <div class="hd2 rv"><div><h2>Women's Collection</h2><p>Block heels, wedges, sandals and slides for every day and every occasion.</p></div><a class="btn o" href="women.html">View All Women's →</a></div>
+ <p class="swipe">Swipe to see more →</p><div class="grid" id="g3"></div>
+</section>
+
+<section class="wrap sec" id="kids">
+ <div class="hd2 rv"><div><h2>Kids' Collection</h2><p>Sandals, slippers and sneakers for boys and girls, made for play, school and everyday comfort.</p></div><a class="btn o" href="kids.html">View All Kids' →</a></div>
+ <p class="swipe">Swipe to see more →</p><div class="grid" id="g4"></div>
+</section>
+
+<style>
+.bento{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:260px 260px auto;gap:18px}
+.bc{border-radius:var(--r);overflow:hidden;position:relative;display:grid;color:#fff}
+.bc img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.bc:hover img{transform:scale(1.05)}
+.bc .ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:14px;padding:24px;background:linear-gradient(0deg,#000000b0,transparent 60%)}
+.bc h3{font-size:clamp(24px,2.6vw,32px);font-weight:700}
+.pill{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:99px;background:#fff;color:#151515;font:600 14px Poppins;transition:color .2s}
+.bc:hover .pill{color:var(--red)}
+.m1{grid-row:1/3}
+.bento{grid-template-rows:300px 300px auto}
+.fit .fi{position:absolute;right:0;top:0;height:100%;aspect-ratio:var(--ar);max-width:100%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%);mask-image:linear-gradient(90deg,transparent 0,#000 22%)}
+.fit .fi img{width:100%;height:100%;object-fit:cover}
+.fit .ov,.m2.fit .ov,.m3.fit .ov{background:linear-gradient(90deg,#00000080 0,#00000030 30%,transparent 50%)}
+.m1.fit .ov{background:linear-gradient(0deg,#00000090 0,transparent 40%),linear-gradient(90deg,#00000050,transparent 45%)}
+.m2.fit .ov,.m3.fit .ov{justify-content:center}
+.m2 .ov,.m3 .ov{background:linear-gradient(90deg,#0000009a,transparent 70%);justify-content:center}
+.m2 img,.m3 img{object-position:70% 30%}
+.belt{grid-column:1/3;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:linear-gradient(100deg,#3B2218,#6E432C);min-height:250px}
+.belt .ov{position:static;background:none;justify-content:center;padding:36px}
+.belt p{margin:-4px 0 0;opacity:.9}
+@media(max-width:760px){.bento{grid-template-columns:1fr;grid-template-rows:none;grid-auto-rows:280px}.m1{grid-row:auto}.belt{grid-column:auto;grid-template-columns:1fr;grid-template-rows:auto 160px}.fit{aspect-ratio:var(--ar);height:auto}.bento{grid-auto-rows:auto}.belt{min-height:0}.fit{aspect-ratio:auto;display:flex;flex-direction:column;background:#1b1516!important}.fit .fi{position:relative;width:100%;height:auto;max-width:none;-webkit-mask-image:none;mask-image:none}.fit .ov,.m1.fit .ov,.m2.fit .ov,.m3.fit .ov{position:static;background:none;flex-direction:row;align-items:center;justify-content:space-between;padding:16px 18px}.fit h3{font-size:19px}.fit .pill{white-space:nowrap;flex:none;font-size:13px;min-height:38px;padding:0 14px}.fit h3 br{display:none}}
+</style>
+<section class="wrap sec">
+ <div class="hd rv"><h2>Most Recommended Collection For You</h2><p>Explore our top categories for the whole family.</p></div>
+ <div class="bento">
+  <a class="bc m1 fit rv" href="men.html" style="--ar:.754;background:linear-gradient(180deg,#817a82 0,#9a939b 30%,#9b949c 62%,#5a5252 66%,#857777 100%)"><div class="fi"><img src="img/men-model.jpg" alt="Man in a black bomber jacket, black joggers and white sneakers sitting on the floor"></div><div class="ov"><h3>Men's<br> Footwear</h3><span class="pill">View Collection →</span></div></a>
+  <a class="bc m2 fit rv" href="women.html" style="--ar:1.5;background:linear-gradient(180deg,#fb1c24 0,#fb2129 30%,#c80c15 60%,#a1010a 100%)"><div class="fi"><img src="img/women-red.jpg" alt="Woman in a beige suit and coral block-heel sandals in a red studio"></div><div class="ov"><h3>Women's<br> Footwear</h3><span class="pill">View Collection →</span></div></a>
+  <a class="bc m3 fit rv" href="kids.html" style="--ar:1.777;background:linear-gradient(180deg,#f8c6a3,#f1c6b5 60%,#edd1c6)"><div class="fi"><img src="img/kids-trio.jpg" alt="Three smiling kids in sneakers and white bow shoes on pastel blocks"></div><div class="ov"><h3>Kids'<br> Footwear</h3><span class="pill">View Collection →</span></div></a>
+  <a class="bc belt rv" href="#belts" id="belts"><div class="ov"><h3>Leather Belts</h3><p>Premium quality, everyday style</p><span class="pill">View Collection →</span></div><img src="img/belts.jpg" alt="Brown and black leather belts"></a>
+ </div>
+</section>
+
+<style>
+.hd2{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:30px}
+</style>
+<section class="wrap sec" id="new">
+ <div class="hd2 rv"><div><h2>New Arrivals</h2><p>Fresh styles just in. Be the first to own them.</p></div><a class="btn o" href="#new">See All New Arrivals →</a></div>
+ <p class="swipe">Swipe to see more →</p><div class="grid" id="g2"></div>
+</section>
+
+<style>
+.cta{margin-top:88px;border-radius:24px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--soft);min-height:340px}
+.cta .t{padding:clamp(28px,5vw,56px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.cta h2{font-size:clamp(30px,4vw,48px);font-style:italic;font-weight:800}
+.cta h2 span{color:var(--red)}
+.cta p{color:var(--mute);font-size:17px;margin:16px 0 26px}
+.cs{position:relative;min-height:340px;overflow:hidden}
+.cs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1s,transform 6s ease-out}
+.cs img.on{opacity:1;transform:scale(1)}
+.csd{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:center;gap:7px;z-index:1}
+.csd button{width:9px;height:9px;border-radius:99px;border:0;padding:0;background:#ffffff90;cursor:pointer;transition:width .3s;box-shadow:0 1px 4px #0005}
+.csd button.on{width:26px;background:#fff}
+@media(max-width:760px){.cta{grid-template-columns:1fr}.cs{min-height:260px}}
+</style>
+<section class="wrap" id="cta">
+ <div class="cta rv"><div class="t"><h2>Step Into Style<br>With <span>Walk Man</span></h2><p>Footwear for Men, Women &amp; Kids<br>+ Premium Leather Belts</p><a class="btn" href="#drops">Shop the Collection →</a></div><div class="cs" id="cs" aria-label="Walk Man store photos">
+  <img class="on" src="img/store-sports.jpg" alt="Wall of sports shoes on lit glass shelves">
+  <img src="img/store-aisle.jpg" alt="Walk Man store aisle with leather shoes, belts and a red carpet" loading="lazy">
+  <img src="img/store-sandals.jpg" alt="Orange shelves of men's leather sandals" loading="lazy">
+  <img src="img/store-interior.jpg" alt="Shelves of women's sandals and heels above stacked shoe boxes" loading="lazy">
+  <div class="csd"></div>
+ </div></div>
+</section>
+
+<style>
+footer{margin-top:88px;background:#161313;color:#E9E4E4;padding:60px 0 26px}
+.fg{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(0,1fr)) minmax(0,1.4fr);gap:36px}
+footer img{height:42px;width:auto}
+footer .about{color:#B8B0B0;font-size:14px;max-width:300px;margin:16px 0 20px}
+footer h4{margin:0 0 14px;font:600 16px Poppins;color:#fff}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:14px;color:#B8B0B0}
+footer ul a:hover{color:#fff}
+.so{display:flex;gap:10px}
+.so a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px #ffffff66}
+.so a:hover{background:var(--red);box-shadow:none}.so svg{width:18px;height:18px}
+.nl p{color:#B8B0B0;font-size:14px;margin:0 0 14px}
+.nl form{display:flex;background:#fff;border-radius:10px;overflow:hidden;max-width:340px}
+.nl input{flex:1;border:0;font:16px Inter;padding:0 14px;min-height:46px;color:#151515;outline:0;background:#fff}
+.nl button{width:52px;border:0;background:var(--red);color:#fff;cursor:pointer;font-size:20px}.nl button:hover{background:var(--deep)}
+.fb{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid #ffffff22;margin-top:44px;padding-top:22px;font-size:13px;color:#B8B0B0}
+.pay{display:flex;gap:8px;flex-wrap:wrap}
+.pay span{background:#fff;color:#1A1F71;font:800 13px Poppins;padding:5px 12px;border-radius:6px;font-style:italic}
+@media(max-width:900px){.fg{grid-template-columns:repeat(2,minmax(0,1fr))}.fg>div:first-child,.fg>div:last-child{grid-column:1/-1}}
+</style>
+<footer id="foot">
+ <div class="wrap">
+  <div class="fg">
+   <div><img src="walkman-logo.png" alt="Walk Man"><p class="about">Your family footwear destination for shoes, slippers and premium leather belts for men, women and kids.</p>
+    <div class="so"><a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.4.2-.5.5-.5Z"/></svg></a><a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a><a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 8.2c-.2-1.6-1-2.6-2.6-2.8C17 5 12 5 12 5s-5 0-7.4.4C3 5.6 2.2 6.6 2 8.2 1.8 9.5 1.8 12 1.8 12s0 2.5.2 3.8c.2 1.6 1 2.6 2.6 2.8C7 19 12 19 12 19s5 0 7.4-.4c1.6-.2 2.4-1.2 2.6-2.8.2-1.3.2-3.8.2-3.8s0-2.5-.2-3.8ZM10 15V9l5.2 3Z"/></svg></a><a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.8Z"/><path d="M9 9c0 3 2.5 6 6 6l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2Z" fill="currentColor" stroke="none"/></svg></a></div></div>
+   <div><h4>Quick Links</h4><ul><li><a href="#">Home</a></li><li><a href="men.html">Men</a></li><li><a href="women.html">Women</a></li><li><a href="kids.html">Kids</a></li><li><a href="#belts">Belts</a></li><li><a href="#new">Accessories</a></li><li><a href="#cta">Offers</a></li></ul></div>
+   <div><h4>Help</h4><ul><li><a href="#">Track Order</a></li><li><a href="#">Returns &amp; Refunds</a></li><li><a href="#">Shipping Info</a></li><li><a href="#">FAQs</a></li><li><a href="#">Contact Us</a></li><li><a href="admin.html">Store Admin</a></li></ul></div>
+   <div class="nl"><h4>Newsletter</h4><p>Get the latest updates, offers and new arrivals.</p><form id="nlf"><input type="email" required placeholder="Enter your email" aria-label="Email address"><button aria-label="Subscribe">→</button></form></div>
+  </div>
+  <div class="fb"><span>© 2026 Walk Man. All Rights Reserved. <span class="credit">Designed by <a href="https://ascendlimitlessly.in" target="_blank" rel="noopener">Ascend Limitlessly</a></span></span><div class="pay"><span>VISA</span><span style="color:#EB001B">Mastercard</span><span style="color:#097939">UPI</span><span style="color:#00BAF2">Paytm</span></div></div>
+ </div>
+</footer>
+
+<style>
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:#151515;color:#fff;padding:12px 22px;border-radius:99px;font-weight:600;box-shadow:0 10px 26px #0003;z-index:70;transition:transform .3s;display:flex;gap:8px;align-items:center}
+.toast::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--red)}
+.toast.show{transform:translate(-50%,0)}
+</style>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<style>
+@media(max-width:640px){
+ .sec{margin-top:60px}
+ .hd{margin-bottom:24px}
+ .grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:4px 16px 12px;scrollbar-width:none;overscroll-behavior-x:contain;scroll-padding-inline:16px}
+ .grid::-webkit-scrollbar{display:none}
+ .grid>.pd{flex:0 0 64%;scroll-snap-align:start;opacity:1;transform:none}
+ .bd{padding:12px 14px 14px}.bd b{font-size:14px}.bd .pr{font-size:18px;margin:4px 0 10px}
+ .add{white-space:nowrap;font-size:13px;padding:0 10px;min-height:42px}
+ .swipe{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:13px;margin:-14px 0 14px}
+ .perks{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
+ .pk{flex-direction:column;text-align:center;gap:8px;padding:14px 6px;border-radius:14px}
+ .pk .ico{width:46px;height:46px;border-radius:13px}.pk .ico svg{width:26px;height:26px}
+ .pk b{font-size:13px}.pk small{font-size:11.5px}
+ .cats{gap:12px;margin-top:22px}
+ .cc .lb{padding:12px 12px 14px;gap:8px;font-size:14px}.cc .lb svg{width:24px;height:24px}.cc .lb small{font-size:13px;white-space:nowrap}
+ .hd2 .btn.o{min-height:40px}
+ .cta{margin-top:60px}.cta .t{padding:28px 22px}
+ footer{margin-top:60px}
+}
+@media(min-width:641px){.swipe{display:none}}
+</style>
+<script src="catalog.js"></script>
+<script src="common.js"></script>
+<script>
+{
+const A=[
+ {n:'Walk Man Sport Runner',c:"Men's Shoes",pr:2499,mrp:2999,i:'p1',t:'New'},
+ {n:'Walk Man Breeze',c:"Women's Shoes",pr:2299,i:'p2'},
+ {n:'Walk Man Kids Active',c:"Kids' Shoes",pr:1499,i:'p3'},
+ {n:'Walk Man Classic',c:"Men's Casuals",pr:2799,mrp:3299,i:'p4'},
+ {n:'Red Massage Slide',c:"Men's Slippers",pr:699,i:'m-red-slide'},
+ {n:'Walk Man Soft Walk',c:"Women's Slippers",pr:699,i:'p6',t:'Hot'},
+ {n:'Walk Man Fun',c:"Kids' Slippers",pr:599,i:'p7'},
+ {n:'Walk Man Leather Belt',c:'Genuine Leather',pr:1299,i:'p8'}
+];
+const B=[
+ {n:'Buckle Mid-Calf Boot',c:"Women's Boots",pr:4999,i:'w-grey-boot',t:'New'},
+ {n:'Suede Buckle Ankle Boot',c:"Women's Boots",pr:4499,i:'w-tan-boot',t:'New'},
+ {n:'Leather Desert Boot',c:'Chukka Boots',pr:3999,i:'w-desert-boot',t:'New'},
+ {n:'Shearling Cuff Boot',c:"Women's Boots",pr:4299,i:'w-shearling',t:'New'},
+ {n:"Men's Sneakers",c:'Walk Man Court',pr:2599,i:'n1',t:'New'},
+ {n:"Women's Sandals",c:'Walk Man Strappy',pr:2199,i:'n2',t:'New'},
+ {n:"Kids' Sneakers",c:'Walk Man Hero',pr:1699,i:'n3',t:'New'},
+ {n:"Men's Slippers",c:'Walk Man Slide',pr:799,i:'n4',t:'New'}
+];
+const KD=[
+ {n:'LED Lightning Sneaker – Blue',c:"Boys' Shoes",pr:1499,i:'k3-1',t:'Bestseller'},
+ {n:'Sports Runner – Navy & Lime',c:"Boys' Sports Shoes",pr:1299,i:'k3-2'},
+ {n:'Canvas Star Sneaker – Navy',c:"Boys' Casual Shoes",pr:999,i:'k3-3'},
+ {n:'Basketball High-Top – Red & Black',c:"Boys' Sneakers",pr:1599,i:'k3-4'},
+ {n:'Outdoor Sandal – Navy & Yellow',c:"Boys' Sandals",pr:899,i:'k2-1'},
+ {n:'Daily Slippers – Football',c:"Boys' Slippers",pr:499,i:'k2-2'},
+ {n:'LED Butterfly Sneaker – Pink',c:"Girls' Shoes",pr:1499,i:'k2-3'},
+ {n:'Floral Casual Sneaker – Lavender',c:"Girls' Shoes",pr:1299,i:'k2-4'},
+ {n:'Mary Jane Shoe – Pink Bow',c:"Girls' Shoes",pr:1099,i:'k2-5'},
+ {n:'Colourful Sandal – Rainbow',c:"Girls' Sandals",pr:899,i:'k2-6'},
+ {n:'Printed Slippers – Unicorn',c:"Girls' Slippers",pr:499,i:'k2-7'},
+ {n:'Fashion Casual Shoe – Mint',c:"Girls' Shoes",pr:1299,i:'k2-8',t:'New'}
+];
+const W=[
+ {n:'Tortoise Block-Heel Sandal',c:"Women's Sandals",pr:2799,i:'w-tortoise',t:'Trending'},
+ {n:'Satin Block-Heel Mule',c:"Women's Mules",pr:2499,i:'w-mule-black'},
+ {n:'Nude Cross-Strap Block Heel',c:"Women's Sandals",pr:2899,i:'w-nude-sandal',t:'New'},
+ {n:'Coral Platform Heel',c:"Women's Heels",pr:3299,i:'w-coral-heel',t:'Hot'},
+ {n:'Cork Wedge Cross-Strap',c:"Women's Wedges",pr:3499,i:'w-cork-wedge'},
+ {n:'Black Peep-Toe Wedge',c:"Women's Wedges",pr:3199,i:'w-wedge-black'},
+ {n:'Silver Sparkle Slide',c:"Women's Flats",pr:1999,i:'w-silver-slide'},
+ {n:'Pink Comfort Sandal',c:"Women's Slides",pr:1499,i:'w-pink-sandal'}
+];
+// Brand logos: drop each file into img/brands/ and put its file name here, e.g. logo:'bata.png'
+const BR=[
+ {n:'Bata',logo:''},{n:'Red Tape',logo:''},{n:'Campus',logo:''},{n:'Sparx',logo:''},
+ {n:'Relaxo',logo:''},{n:'Paragon',logo:''},{n:'Walkaroo',logo:''},{n:'Liberty',logo:''},
+ {n:'Woodland',logo:''},{n:'VKC Pride',logo:''},{n:'Mochi',logo:''},{n:'Metro Shoes',logo:''}
+];
+const tile=(x,d)=>`<a class="br${d?' dup':''}" href="#drops"${d?' aria-hidden="true" tabindex="-1"':''}>${x.logo?`<img src="img/brands/${x.logo}" alt="${d?'':x.n}" loading="lazy">`:`<b>${x.n}</b>`}</a>`;
+document.getElementById('bgrid').innerHTML=BR.map(x=>tile(x,0)).join('')+BR.map(x=>tile(x,1)).join('');
+const inr=n=>'₹'+n.toLocaleString('en-IN');
+const hs='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z"/></svg>';
+const cs='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h3l2.4 12h11l2-8.5H7"/></svg>';
+const card=d=>`<article class="pd rv"><div class="im">${d.t?`<span class="tag">${d.t}</span>`:''}<button class="heart" aria-label="Add ${d.n} to wishlist">${hs}</button><img src="img/${d.i}.jpg" alt="${d.n}" loading="lazy"></div><div class="bd"><b>${d.n}</b><span class="c">${d.c}</span><div class="pr">${inr(d.pr)}${d.mrp?`<s>${inr(d.mrp)}</s>`:''}</div><button class="btn o add" data-n="${d.n}">${cs}Add to Cart</button></div></article>`;
+document.getElementById('g1').innerHTML=A.map(card).join('');
+document.getElementById('g2').innerHTML=B.map(card).join('');
+document.getElementById('g3').innerHTML=W.map(card).join('');
+document.getElementById('g4').innerHTML=KD.map(card).join('');
+
+const ALL=[...A,...B,...W,...KD];
+const item=n=>{const d=ALL.find(x=>x.n===n)||{n,pr:0};return{id:'home-'+(d.i||n),n:d.n,ty:d.c||'',pr:d.pr,mrp:d.mrp||d.pr,img:'img/'+d.i+'.jpg',url:'index.html'}};
+const toast=WM.toast;
+document.querySelectorAll('.heart').forEach(h=>{const n=h.closest('.pd').querySelector('.meta b, .bd b')?.textContent;if(n&&WM.inWish(item(n).id))h.classList.add('on')});
+document.addEventListener('click',e=>{
+ const h=e.target.closest('.heart');
+ if(h){const n=h.closest('.pd').querySelector('.bd b').textContent;const on=WM.toggleWish(item(n));h.classList.toggle('on',on);toast(on?'Saved to wishlist':'Removed from wishlist');return}
+ const a=e.target.closest('.add');
+ if(a){WM.addToCart(item(a.dataset.n));toast(a.dataset.n+' added to cart')}
+});
+const menu=document.getElementById('menu');
+const tog=o=>{menu.classList.toggle('open',o);menu.setAttribute('aria-hidden',!o);document.getElementById('burger').setAttribute('aria-expanded',o)};
+document.getElementById('burger').onclick=()=>tog(true);document.getElementById('close').onclick=()=>tog(false);
+menu.querySelectorAll('a').forEach(a=>a.onclick=()=>tog(false));
+{const q=document.getElementById('hq'),sg=document.getElementById('sg');
+ const all=Object.entries(CAT).flatMap(([k,c])=>c.products.map((p,i)=>({...p,href:p.url||k+'.html',img:`img/shop/${k}-${i+1}.jpg`})));
+ const esc=WM.esc;
+ const show=()=>{const v=q.value.trim().toLowerCase();if(!v){sg.classList.remove('open');return}
+  const m=all.filter(p=>(p.n+' '+p.ty+' '+p.cat+' walkman').toLowerCase().includes(v)).slice(0,6);
+  const BRS=['Bata','Red Tape','Campus','Sparx','Relaxo','Paragon','Walkaroo','Liberty','Woodland','VKC Pride','Mochi','Metro Shoes','WalkMan'].filter(x=>x.toLowerCase().includes(v)).slice(0,3);
+  const bh=BRS.map(x=>`<a href="#brands" role="option"><span class="bri"><i class="bi bi-award"></i></span><span><b>${esc(x)}</b><small>Brand</small></span></a>`).join('');
+  sg.innerHTML=(bh+m.map(p=>`<a href="${p.href}" role="option"><img src="${p.img}" alt=""><span><b>${esc(p.n)}</b><small>${esc(p.ty)} · ${WM.inr(p.pr)}</small></span></a>`).join(''))||`<p>No results for “${esc(q.value)}”</p>`;//m.map(p=>`<a href="${p.href}" role="option"><img src="${p.img}" alt=""><span><b>${esc(p.n)}</b><small>${esc(p.ty)} · ${WM.inr(p.pr)}</small></span></a>`).join(''):`<p>No products found for “${esc(q.value)}”</p>`;
+  sg.classList.add('open')};
+ q.addEventListener('input',show);q.addEventListener('focus',show);
+ const sb=document.getElementById('sbtn'),hdr=sb.closest('.nav');
+ const sOpen=o=>{hdr.classList.toggle('sopen',o);sb.setAttribute('aria-expanded',o);sb.innerHTML=o?'<i class="bi bi-x-lg"></i>':'<i class="bi bi-search"></i>';sb.setAttribute('aria-label',o?'Close search':'Search');if(o)q.focus();else{q.blur();q.value='';sg.classList.remove('open')}};
+ sb.setAttribute('aria-expanded','false');sb.onclick=()=>sOpen(!hdr.classList.contains('sopen'));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&hdr.classList.contains('sopen'))sOpen(false)});
+ q.addEventListener('keydown',e=>{if(e.key==='Escape'){sg.classList.remove('open');q.blur()}if(e.key==='Enter'){e.preventDefault();const a=sg.querySelector('a');if(a){sg.classList.remove('open');location.href=a.getAttribute('href')}}});
+ document.addEventListener('click',e=>{if(!e.target.closest('.hs'))sg.classList.remove('open')});}
+document.getElementById('nlf').addEventListener('submit',e=>{e.preventDefault();e.target.reset();toast('Thanks for subscribing!')});
+
+
+const track=document.getElementById('track'),slides=[...track.children],dots=document.getElementById('dots');
+dots.innerHTML=slides.map((_,i)=>`<button aria-label="Go to slide ${i+1}"></button>`).join('');
+const db=[...dots.children];let cur=0,hover=false;
+const go=i=>{cur=(i+slides.length)%slides.length;track.scrollTo({left:cur*track.clientWidth,behavior:'smooth'})};
+const mark=()=>{cur=Math.round(track.scrollLeft/track.clientWidth);db.forEach((b,i)=>b.classList.toggle('on',i===cur))};
+track.addEventListener('scroll',()=>requestAnimationFrame(mark),{passive:true});mark();
+db.forEach((b,i)=>b.onclick=()=>go(i));
+document.getElementById('prev').onclick=()=>go(cur-1);document.getElementById('next').onclick=()=>go(cur+1);
+track.addEventListener('mouseenter',()=>hover=true);track.addEventListener('mouseleave',()=>hover=false);
+addEventListener('keydown',e=>{if(e.target.closest('input'))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+setInterval(()=>{if(!hover&&!rm&&!document.hidden)go(cur+1)},5000);
+
+const sw=document.getElementById('cs'),ci=[...sw.querySelectorAll('img')],cd=sw.querySelector('.csd');
+cd.innerHTML=ci.map((_,i)=>`<button aria-label="Show store photo ${i+1}"></button>`).join('');
+const cb=[...cd.children];let ck=0,ch=false;
+const cshow=i=>{ck=(i+ci.length)%ci.length;ci.forEach((m,j)=>m.classList.toggle('on',j===ck));cb.forEach((b,j)=>b.classList.toggle('on',j===ck))};
+cshow(0);cb.forEach((b,i)=>b.onclick=()=>cshow(i));
+sw.addEventListener('mouseenter',()=>ch=true);sw.addEventListener('mouseleave',()=>ch=false);
+setInterval(()=>{if(!ch&&!rm&&!document.hidden)cshow(ck+1)},3500);
+{const pe=document.getElementById('perks');new IntersectionObserver((es,o)=>es.forEach(x=>{if(x.isIntersecting){pe.classList.add('in');o.disconnect()}}),{threshold:.3}).observe(pe)}
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+}
+</script>
+
+</body>
+</html>

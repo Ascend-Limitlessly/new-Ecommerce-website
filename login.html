@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Login / Sign Up | Walk Man</title>
+<meta name="description" content="Login or create your Walk Man account.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="listing.css">
+<link rel="stylesheet" href="header.css">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body data-page="login">
+<header id="hdr"></header>
+<script src="catalog.js"></script>
+<script src="common.js"></script>
+<main class="wrap">
+ <nav class="crumb" aria-label="Breadcrumb"><a href="index.html" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3Z"/></svg></a><a href="index.html">Home</a><i>›</i><b>Login / Sign Up</b></nav>
+ <div class="auth">
+  <div class="art"><h2>Step in.<br>Walk with Walk Man.</h2><p>Your account keeps your cart, wishlist and orders in one place.</p>
+   <ul><li>Save favourites to your wishlist</li><li>Faster checkout next time</li><li>Track your orders</li></ul></div>
+  <div class="form" id="fRoot"></div>
+ </div>
+</main>
+<footer><div class="wrap"><a href="index.html"><img src="walkman-logo.png" alt="Walk Man"></a><span>© 2026 Walk Man. All Rights Reserved. <span class="credit">Designed by <a href="https://ascendlimitlessly.in" target="_blank" rel="noopener">Ascend Limitlessly</a></span></span><span><a href="men.html">Men</a> · <a href="women.html">Women</a> · <a href="kids.html">Kids</a> · <a href="wishlist.html">Wishlist</a> · <a href="cart.html">Cart</a></span></div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+const $=s=>document.querySelector(s),root=$('#fRoot'),{esc}=WM;
+let mode='login';
+const fld=(id,label,type,ph,ac)=>`<div class="fld" id="f-${id}"><label for="${id}">${label}</label><div class="in"><input id="${id}" name="${id}" type="${type}" placeholder="${ph}" autocomplete="${ac}">${type==='password'?'<button type="button" class="eye" data-eye="'+id+'">Show</button>':''}</div><small></small></div>`;
+const done=()=>{let r=null;try{r=sessionStorage.getItem('wmReturn');sessionStorage.removeItem('wmReturn')}catch(e){}return r;};
+const draw=()=>{
+ const u=WM.user();
+ document.querySelector('.auth .art').classList.toggle('su',!u&&mode==='signup');
+ if(u){root.innerHTML=`<div class="hello"><div class="av">${esc(u.name.trim()[0]||'W').toUpperCase()}</div><h1>Hi, ${esc(u.name)}!</h1><p class="sub">You're signed in as ${esc(u.email)}</p>
+  <div class="btns"><a class="btn" href="cart.html">Go to Cart</a><a class="btn ol" href="wishlist.html">View Wishlist</a><button class="lnk" id="out" type="button" style="justify-content:center">Log out</button></div></div>`;
+  $('#out').onclick=()=>{WM.setUser(null);location.reload();};return;}
+ root.innerHTML=`<div class="tabs" role="tablist"><button type="button" role="tab" data-m="login" class="${mode==='login'?'on':''}" aria-selected="${mode==='login'}">Login</button><button type="button" role="tab" data-m="signup" class="${mode==='signup'?'on':''}" aria-selected="${mode==='signup'}">Sign Up</button></div>
+ ${mode==='login'?`<h1>Welcome back</h1><p class="sub">Login to continue shopping.</p><form id="frm" novalidate>
+  ${fld('em','Email or mobile number','text','you@example.com or 98765 43210','username')}
+  ${fld('pw','Password','password','Enter your password','current-password')}
+  <div class="opts"><label class="ck" style="padding:0"><input type="checkbox" id="rem"> Remember me</label><a href="#" id="forgot">Forgot password?</a></div>
+  <button class="btn" type="submit">Login</button></form>
+  <p class="switch">New to Walk Man? <button type="button" data-m="signup">Create an account</button></p>`
+ :`<h1>Create your account</h1><p class="sub">It only takes a minute.</p><form id="frm" novalidate>
+  ${fld('nm','Full name','text','Your name','name')}
+  ${fld('mb','Mobile number','tel','10-digit mobile number','tel')}
+  ${fld('em','Email','email','you@example.com','email')}
+  ${fld('pw','Password','password','At least 6 characters','new-password')}
+  ${fld('pw2','Confirm password','password','Re-enter password','new-password')}
+  <label class="ck" style="margin:-4px 0 18px"><input type="checkbox" id="agree"> I agree to the Terms &amp; Privacy Policy</label>
+  <button class="btn" type="submit">Create Account</button></form>
+  <p class="switch">Already have an account? <button type="button" data-m="login">Login</button></p>`}
+ <p class="demo">Demo sign-in: your name and email are kept only in this browser. Connect a real login backend before launch.</p>`;
+ $('#frm').onsubmit=submit;
+};
+const err=(id,m)=>{const f=$('#f-'+id);f.classList.toggle('bad',!!m);f.querySelector('small').textContent=m||'';return !m;};
+const v=id=>($('#'+id)?.value||'').trim();
+const emailOk=s=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s), phoneOk=s=>/^[6-9]\d{9}$/.test(s.replace(/\D/g,'').slice(-10))&&s.replace(/\D/g,'').length>=10;
+function submit(e){e.preventDefault();let ok=true;
+ if(mode==='login'){const em=v('em');ok&=err('em',!em?'Enter your email or mobile number':(emailOk(em)||phoneOk(em))?'':'Enter a valid email or 10-digit mobile number');ok&=err('pw',v('pw').length<6?'Password must be at least 6 characters':'');
+  if(!ok)return;const name=emailOk(em)?em.split('@')[0].replace(/[._-]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase()):'Walk Man Customer';
+  WM.setUser({name,email:em});}
+ else{ok&=err('nm',v('nm').length<2?'Enter your full name':'');ok&=err('mb',phoneOk(v('mb'))?'':'Enter a valid 10-digit mobile number');ok&=err('em',emailOk(v('em'))?'':'Enter a valid email address');
+  ok&=err('pw',v('pw').length<6?'Password must be at least 6 characters':'');ok&=err('pw2',v('pw2')!==v('pw')||!v('pw2')?'Passwords do not match':'');
+  if(!$('#agree').checked){WM.toast('Please accept the Terms & Privacy Policy');ok=false;}
+  if(!ok)return;WM.setUser({name:v('nm'),email:v('em')});}
+ const r=done();WM.toast(mode==='login'?'Logged in successfully':'Account created. Welcome to Walk Man!');
+ setTimeout(()=>{if(r)location.href=r;else location.reload();},700);
+}
+root.addEventListener('click',e=>{const m=e.target.closest('[data-m]');if(m){e.preventDefault();mode=m.dataset.m;draw();return;}
+ const eye=e.target.closest('[data-eye]');if(eye){const i=$('#'+eye.dataset.eye);const s=i.type==='password';i.type=s?'text':'password';eye.textContent=s?'Hide':'Show';return;}
+ if(e.target.id==='forgot'){e.preventDefault();WM.toast('Password reset will be available once accounts are connected.');}});
+draw();
+}
+</script>
+</body>
+</html>

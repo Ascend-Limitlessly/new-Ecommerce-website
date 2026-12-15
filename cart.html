@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shopping Cart | Walk Man</title>
+<meta name="description" content="Your Walk Man shopping cart.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="listing.css">
+<link rel="stylesheet" href="header.css">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body data-page="cart">
+<header id="hdr"></header>
+<script src="catalog.js"></script>
+<script src="common.js"></script>
+<main class="wrap">
+ <nav class="crumb" aria-label="Breadcrumb"><a href="index.html" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3Z"/></svg></a><a href="index.html">Home</a><i>›</i><b>Shopping Cart</b></nav>
+ <h1 class="pagehd">Shopping Cart <span id="ccount"></span></h1>
+ <div id="cartRoot"></div>
+</main>
+<footer><div class="wrap"><a href="index.html"><img src="walkman-logo.png" alt="Walk Man"></a><span>© 2026 Walk Man. All Rights Reserved. <span class="credit">Designed by <a href="https://ascendlimitlessly.in" target="_blank" rel="noopener">Ascend Limitlessly</a></span></span><span><a href="men.html">Men</a> · <a href="women.html">Women</a> · <a href="kids.html">Kids</a> · <a href="wishlist.html">Wishlist</a> · <a href="cart.html">Cart</a></span></div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+const $=s=>document.querySelector(s),{esc,inr,ic}=WM;
+const AD=(()=>{try{return JSON.parse(localStorage.getItem('wmAdmin'))}catch(e){return null}})()||{};
+const SH=AD.shipping||{freeLimit:999,zones:[{name:'Rest of India',charge:99}]};
+const FREE=+SH.freeLimit||0,FEE=((SH.zones||[]).find(z=>/rest/i.test(z.name))||(SH.zones||[]).slice(-1)[0]||{charge:99}).charge;
+const today=new Date(),tkey=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
+const COUPONS=AD.coupons||[{code:'WELCOME10',type:'percent',value:10,min:999,max:300,active:true},{code:'FLAT200',type:'flat',value:200,min:1999,active:true},{code:'FREESHIP',type:'ship',value:0,min:499,active:true}];
+let CODE=(()=>{try{return sessionStorage.getItem('wmCoupon')||''}catch(e){return ''}})(),CMSG='';
+const setCode=c=>{CODE=c;try{c?sessionStorage.setItem('wmCoupon',c):sessionStorage.removeItem('wmCoupon')}catch(e){}};
+const evalCoupon=(sub,del)=>{if(!CODE)return{d:0,ship:del};const k=COUPONS.find(x=>x.code===CODE);
+ if(!k||!k.active||(k.expiry&&k.expiry<tkey)||(k.limit&&k.used>=k.limit))return{err:'This code is not valid or has expired',d:0,ship:del};
+ if(sub<(k.min||0))return{err:`Add ${inr(k.min-sub)} more to use ${k.code}`,d:0,ship:del};
+ if(k.type==='ship')return{d:0,ship:0,ok:`${k.code}: free delivery applied`};
+ let d=k.type==='percent'?Math.round(sub*k.value/100):k.value;if(k.max)d=Math.min(d,k.max);d=Math.min(d,sub);return{d,ship:del,ok:`${k.code}: you save ${inr(d)}`};};
+let STEP='cart';
+const sizesFor=(id,x)=>{const [k,n]=id.split('-');const c=CAT[k];if(c&&c.products[+n-1])return c.products[+n-1].sz;if(x&&/belt|leather/i.test(x.n+' '+x.ty))return null;if(x&&/kid/i.test(x.n+' '+x.ty))return[8,9,10,11,12,13];return[3,4,5,6,7,8,9,10,11]};
+const render=()=>{
+ const c=WM.cart(),n=WM.count();
+ $('#ccount').textContent=n?`(${n} item${n===1?'':'s'})`:'';
+ if(!c.length){document.body.classList.remove('hasbar');$('#cartRoot').innerHTML=`<div class="blank">${ic.cart}<h2>Your cart is empty</h2><p>Add some shoes you love and they'll show up here.</p><a class="btn" href="women.html">Start Shopping</a></div>`;return;}
+ document.body.classList.add('hasbar');
+ const mrp=c.reduce((s,x)=>s+x.mrp*x.qty,0),sub=c.reduce((s,x)=>s+x.pr*x.qty,0),del0=sub>=FREE?0:FEE,left=FREE-sub,cp=evalCoupon(sub,del0),del=cp.ship,cd=cp.d,grand=sub-cd+del;
+ if(STEP==='checkout')return checkoutView(c,sub,cd,del,grand);
+ $('#cartRoot').innerHTML=`<div class="cartl"><div>${c.map((x,i)=>{const sz=sizesFor(x.id,x);
+  return `<article class="ci"><a class="ph" href="${x.url||'#'}"><img src="${x.img}" alt="${esc(x.n)}"></a>
+  <div><h3>${esc(x.n)}</h3><div class="meta">${esc(x.ty||'')}${x.col?` · Color: <b>${esc(x.col)}</b>`:''} · Size: ${x.size?`<b>UK ${x.size}</b>`:sz?`<select data-sz="${i}" aria-label="Choose size" style="height:30px;border:1px solid #ccc;border-radius:6px;padding:0 6px"><option value="">Select</option>${sz.map(s=>`<option>${s}</option>`).join('')}</select>`:'<b>One size</b>'}</div>
+  <div class="pr"><strong>${inr(x.pr)}</strong><s>${inr(x.mrp)}</s>${x.mrp>x.pr?`<span>${Math.round((1-x.pr/x.mrp)*100)}% OFF</span>`:''}</div>
+  <div class="row"><div class="qty"><button type="button" data-m="${i}" ${x.qty<=1?'disabled':''} aria-label="Decrease">−</button><output>${x.qty}</output><button type="button" data-p="${i}" ${x.qty>=10?'disabled':''} aria-label="Increase">+</button></div>
+  <button class="lnk" data-w="${i}" type="button" aria-label="Move to Wishlist">${ic.heart}<span>Move to Wishlist</span></button><button class="lnk" data-r="${i}" type="button" aria-label="Remove">${ic.trash}<span>Remove</span></button></div></div>
+  <div class="tot">${inr(x.pr*x.qty)}</div></article>`}).join('')}</div>
+ <aside class="sum"><h2>Order Summary</h2>
+  <div class="ship">${left>0?`Add <b>${inr(left)}</b> more for FREE delivery`:'🎉 You get <b>FREE delivery</b> on this order'}<div class="bar"><i style="width:${Math.min(100,sub/FREE*100)}%"></i></div></div>
+  <dl><dt>Total MRP</dt><dd>${inr(mrp)}</dd><dt>Discount on MRP</dt><dd class="save">−${inr(mrp-sub)}</dd>${cd?`<dt>Coupon ${esc(CODE)}</dt><dd class="save">−${inr(cd)}</dd>`:''}<dt>Delivery</dt><dd>${del?inr(del):'<span class="save">FREE</span>'}</dd><dt class="grand">Total Amount</dt><dd class="grand">${inr(grand)}</dd></dl>
+  <div class="coupon"><input id="cpIn" placeholder="Coupon code" value="${esc(CODE)}" aria-label="Coupon code" style="text-transform:uppercase">${CODE?'<button type="button" id="cpRm">Remove</button>':'<button type="button" id="cpAp">Apply</button>'}</div>
+  <p class="cmsg" style="color:${cp.err?'var(--red)':'#1b7a3e'}">${esc(cp.err||cp.ok||'')}</p>
+  <p class="save" style="font-size:14px;margin:0 0 14px">You save ${inr(mrp-sub+cd)} on this order</p>
+  <button class="btn" id="checkout" type="button">Proceed to Checkout</button>
+  <div class="safe"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Safe &amp; secure checkout</div>
+  <p class="note">Orders are Cash on Delivery for now. Online payment isn't connected yet.</p>
+ </aside></div>
+ <div class="mbar"><div><small>Total</small><b>${inr(grand)}</b></div><button class="btn" type="button" data-go>Checkout</button></div>`;
+};
+$('#cartRoot').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const c=WM.cart();
+ if(b.dataset.m){c[+b.dataset.m].qty--;WM.setCart(c);render();}
+ else if(b.dataset.p){c[+b.dataset.p].qty++;WM.setCart(c);render();}
+ else if(b.dataset.r){const x=c.splice(+b.dataset.r,1)[0];WM.setCart(c);render();WM.toast(x.n+' removed');}
+ else if(b.dataset.w){const x=c.splice(+b.dataset.w,1)[0];WM.setCart(c);if(!WM.inWish(x.id))WM.toggleWish({id:x.id,n:x.n,ty:x.ty,pr:x.pr,mrp:x.mrp,img:x.img,url:x.url});render();WM.toast('Moved to wishlist');}
+ else if(b.id==='checkout'||b.hasAttribute('data-go')){
+  const miss=c.findIndex(x=>!x.size&&sizesFor(x.id,x));
+  if(miss>=0){WM.toast('Please choose a size for '+c[miss].n);document.querySelector(`[data-sz="${miss}"]`)?.focus();return;}
+  if(!WM.user()){try{sessionStorage.setItem('wmReturn','cart.html')}catch(e){}location.href='login.html';return;}
+  STEP='checkout';render();scrollTo(0,0);}
+ else if(b.id==='cpAp'){const v=document.getElementById('cpIn').value.trim().toUpperCase();if(!v)return;setCode(v);render();}
+ else if(b.id==='cpRm'){setCode('');render();}
+ else if(b.id==='back'){STEP='cart';render();}
+});
+$('#cartRoot').addEventListener('change',e=>{const s=e.target.closest('[data-sz]');if(!s||!s.value)return;const c=WM.cart(),x=c[+s.dataset.sz];
+ const dup=c.find((y,j)=>j!==+s.dataset.sz&&y.id===x.id&&String(y.size)===s.value&&y.col===x.col);
+ if(dup){dup.qty=Math.min(10,dup.qty+x.qty);c.splice(+s.dataset.sz,1);}else x.size=+s.value;WM.setCart(c);render();});
+function checkoutView(c,sub,cd,del,grand){
+ const u=WM.user()||{},saved=(()=>{try{return JSON.parse(localStorage.getItem('wmAddr'))||{}}catch(e){return{}}})();
+ document.body.classList.remove('hasbar');
+ $('#cartRoot').innerHTML=`<div class="cartl"><form class="sum" id="co" novalidate style="position:static"><h2>Delivery details</h2>
+ <div class="fld"><label for="cn">Full name</label><div class="in"><input id="cn" value="${esc(saved.name||u.name||'')}" autocomplete="name"></div><small></small></div>
+ <div class="fld"><label for="cph">Mobile number</label><div class="in"><input id="cph" type="tel" value="${esc(saved.phone||'')}" autocomplete="tel" placeholder="10-digit mobile number"></div><small></small></div>
+ <div class="fld"><label for="cad">Address</label><div class="in"><input id="cad" value="${esc(saved.addr||'')}" autocomplete="street-address" placeholder="House no, street, area"></div><small></small></div>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div class="fld"><label for="cct">City</label><div class="in"><input id="cct" value="${esc(saved.city||'')}" autocomplete="address-level2"></div><small></small></div>
+ <div class="fld"><label for="cpin">PIN code</label><div class="in"><input id="cpin" inputmode="numeric" value="${esc(saved.pin||'')}" autocomplete="postal-code"></div><small></small></div></div>
+ <div class="fld"><label>Payment</label><label class="ck" style="padding:12px;border:1.5px solid var(--red);border-radius:10px"><input type="radio" checked> Cash on Delivery${(AD.shipping&&AD.shipping.codFee)?` (+${inr(AD.shipping.codFee)})`:''}</label><small style="color:var(--mute)">Online payment (UPI/cards) will be added when a payment gateway is connected.</small></div>
+ <div style="display:flex;gap:10px;margin-top:8px"><button class="btn ol" type="button" id="back" style="flex:1">Back to cart</button><button class="btn" type="submit" style="flex:2">Place Order · ${inr(grand+((AD.shipping&&AD.shipping.cod&&AD.shipping.codFee)||0))}</button></div></form>
+ <aside class="sum"><h2>${WM.count()} item${WM.count()===1?'':'s'}</h2>${c.map(x=>`<p style="display:flex;justify-content:space-between;gap:10px;margin:0 0 8px;font-size:14px"><span>${esc(x.n)} ${x.size?'· UK '+x.size:''} × ${x.qty}</span><b>${inr(x.pr*x.qty)}</b></p>`).join('')}
+ <dl style="border-top:1px dashed #ccc;padding-top:10px"><dt>Subtotal</dt><dd>${inr(sub)}</dd>${cd?`<dt>Coupon ${esc(CODE)}</dt><dd class="save">−${inr(cd)}</dd>`:''}<dt>Delivery</dt><dd>${del?inr(del):'FREE'}</dd><dt class="grand">Total</dt><dd class="grand">${inr(grand)}</dd></dl></aside></div>`;
+ $('#co').onsubmit=e=>{e.preventDefault();const v=id=>document.getElementById(id).value.trim();let ok=true;
+  const er=(id,m)=>{const f=document.getElementById(id).closest('.fld');f.classList.toggle('bad',!!m);f.querySelector('small').textContent=m||'';if(m)ok=false;};
+  er('cn',v('cn').length<2?'Enter your name':'');er('cph',/^[6-9]\d{9}$/.test(v('cph').replace(/\D/g,'').slice(-10))?'':'Enter a valid 10-digit mobile number');
+  er('cad',v('cad').length<6?'Enter your full address':'');er('cct',v('cct')?'':'Enter your city');er('cpin',/^\d{6}$/.test(v('cpin'))?'':'Enter a 6-digit PIN code');if(!ok)return;
+  try{localStorage.setItem('wmAddr',JSON.stringify({name:v('cn'),phone:v('cph'),addr:v('cad'),city:v('cct'),pin:v('cpin')}))}catch(e){}
+  const fee=(AD.shipping&&AD.shipping.cod&&AD.shipping.codFee)||0,id='WM'+String(Date.now()).slice(-6);
+  const order={id,date:new Date().toISOString(),customer:'',cname:v('cn'),phone:v('cph'),email:u.email||'',address:`${v('cad')}, ${v('cct')} - ${v('cpin')}`,
+   items:c.map(x=>({pid:x.id,name:x.n,sku:'',size:x.size?String(x.size):'',color:x.col||'',price:x.pr,qty:x.qty,img:x.img})),subtotal:sub,discount:cd,coupon:cd||del===0&&CODE?CODE:'',shipping:del+fee,total:grand+fee,payment:'Cash on Delivery',status:'Pending',cancelReason:'',history:[{s:'Pending',t:new Date().toISOString()}]};
+  let q=[];try{q=JSON.parse(localStorage.getItem('wmPlaced'))||[]}catch(e){}q.push(order);try{localStorage.setItem('wmPlaced',JSON.stringify(q))}catch(e){}
+  WM.setCart([]);setCode('');STEP='cart';
+  $('#ccount').textContent='';$('#cartRoot').innerHTML=`<div class="blank"><svg viewBox="0 0 24 24" fill="none" stroke="#1b7a3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6"/></svg><h2>Order placed!</h2><p>Your order <b>${id}</b> for <b>${inr(order.total)}</b> is confirmed as Cash on Delivery.<br>We'll call ${esc(v('cph'))} before delivery.</p><a class="btn" href="index.html">Continue Shopping</a></div>`;scrollTo(0,0);};
+}
+render();
+}
+</script>
+</body>
+</html>
